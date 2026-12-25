@@ -1,4 +1,5 @@
 const TRT_CHANNEL_HANDLE = "@YedinumaradizisiTRT";
+const TRT_CHANNEL_URL = "https://www.youtube.com/@YedinumaradizisiTRT";
 const YEDI_NUMARA_TMDB_ID = "42815";
 const YEDI_NUMARA_IMDB_ID = "tt0268868";
 const MIN_DURATION_SECONDS = 900;
@@ -25,6 +26,16 @@ function parseIsoDurationToSeconds(iso) {
   const m = parseInt(match[2] || "0", 10);
   const s = parseInt(match[3] || "0", 10);
   return h * 3600 + m * 60 + s;
+}
+
+function parseTextDurationToSeconds(text) {
+  const parts = String(text || "")
+    .split(":")
+    .map((n) => parseInt(n, 10))
+    .filter((n) => !Number.isNaN(n));
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return 0;
 }
 
 async function fetchTmdbTotalOffset(tmdbId, season, apiKey) {
@@ -95,9 +106,10 @@ function titleMatchesShowAndEpisode(videoTitle, showTitle, episodeNum) {
   return patterns.some((rx) => rx.test(normTitle));
 }
 
-async function searchYouTubeChannel(query, apiKey) {
+async function searchYouTubeChannelApi(query, apiKey) {
   const results = [];
-  if (apiKey) {
+  if (!apiKey) return results;
+  try {
     const chUrl = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=${encodeURIComponent(TRT_CHANNEL_HANDLE.replace(/^@/, ""))}&key=${encodeURIComponent(apiKey)}`;
     const chRes = await fetch(chUrl);
     if (!chRes.ok) return results;
@@ -130,6 +142,36 @@ async function searchYouTubeChannel(query, apiKey) {
         url: `https://www.youtube.com/watch?v=${v.id}`,
       });
     }
+  } catch (_) {
+    return results;
+  }
+  return results;
+}
+
+async function searchYouTubeChannelHtml(query) {
+  const results = [];
+  try {
+    const searchUrl = `${TRT_CHANNEL_URL}/search?query=${encodeURIComponent(query)}`;
+    const res = await fetch(searchUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept-Language": "tr-TR,tr;q=0.9",
+      },
+    });
+    if (!res.ok) return results;
+    const html = await res.text();
+    const regex = /"videoId":"([a-zA-Z0-9_-]{11})"[\s\S]{0,600}?"title":\{"runs":\[\{"text":"([^"]+)"\}/g;
+    let match;
+    while ((match = regex.exec(html)) !== null) {
+      const id = match[1];
+      const title = match[2].replace(/\\u0026/g, "&");
+      const slice = html.slice(match.index, match.index + 1800);
+      const durMatch = slice.match(/"simpleText":"(\d{1,2}:\d{2}(?::\d{2})?)"/);
+      const durationSec = durMatch ? parseTextDurationToSeconds(durMatch[1]) : MIN_DURATION_SECONDS;
+      results.push({ id, title, durationSec, url: `https://www.youtube.com/watch?v=${id}` });
+    }
+  } catch (_) {
+    return results;
   }
   return results;
 }
@@ -138,7 +180,7 @@ async function getStreams(params = {}) {
   const tmdbId = String(params.tmdbId || params.tmdb_id || "");
   const imdbId = String(params.imdbId || params.imdb_id || "");
   const isYediNumara = tmdbId === YEDI_NUMARA_TMDB_ID || imdbId === YEDI_NUMARA_IMDB_ID;
-  const showTitle = params.title || (isYediNumara ? "Yedi Numara" : "");
+  const showTitle = params.title || params.name || (isYediNumara ? "Yedi Numara" : "");
   if (!showTitle) return [];
 
   const resolved = await computeAbsoluteEpisode(params);
@@ -150,7 +192,11 @@ async function getStreams(params = {}) {
   const streams = [];
 
   for (const q of queries) {
-    const candidates = await searchYouTubeChannel(q, apiKey);
+    let candidates = await searchYouTubeChannelApi(q, apiKey);
+    if (!candidates.length) {
+      candidates = await searchYouTubeChannelHtml(q);
+    }
+
     for (const item of candidates) {
       if (!item.id || seenIds.has(item.id)) continue;
       if (item.durationSec < MIN_DURATION_SECONDS) continue;
@@ -171,6 +217,21 @@ async function getStreams(params = {}) {
   return streams;
 }
 
+async function getCatalog(params = {}) {
+  const type = String(params.type || "series");
+  if (type !== "series" && type !== "tv") return [];
+  return [
+    {
+      id: "tmdb:42815",
+      imdbId: YEDI_NUMARA_IMDB_ID,
+      tmdbId: YEDI_NUMARA_TMDB_ID,
+      type: "series",
+      name: "Yedi Numara",
+      poster: "https://image.tmdb.org/t/p/w500/yedi_numara.jpg",
+    },
+  ];
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { getStreams, computeAbsoluteEpisode, buildSearchQueries };
+  module.exports = { getStreams, getCatalog, computeAbsoluteEpisode, buildSearchQueries };
 }
