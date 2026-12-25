@@ -11,15 +11,13 @@ REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "Mehmetozturkedb/MEHMET-ZT-RK-4"
 REPO_OWNER, REPO_NAME = (REPO_SLUG.split("/", 1) + ["MEHMET-ZT-RK-4"])[:2]
 
 SOURCE_MANIFESTS = [
-    "https://raw.githubusercontent.com/falsisdev/anthology/main/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
-    "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json",
-    "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json",
-    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
-    "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
-    "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
-    "https://raw.githubusercontent.com/fmustafayaman/turkish-nuvio/main/manifest.json",
+    "https://raw.githubusercontent.com/ptmy53/nuvio-plugins/main/manifest.json",
     "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/refs/heads/main/manifest.json",
+    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
+    "https://raw.githubusercontent.com/falsisdev/anthology/main/manifest.json",
+    "https://izlelan.com/manifest.json",
+    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/main/manifest.json",
 ]
 
 EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2", "trt_provider"}
@@ -121,7 +119,6 @@ def normalize_provider_key(name: str) -> str:
 
 def tr_sort_key(provider: dict):
     raw_name = str(provider.get("name") or "").strip()
-    # Başındaki sembol/boşlukları temizleyerek alfabetik sırala
     cleaned = re.sub(r"^[^0-9A-Za-zÇĞİÖŞÜçğıöşü]+", "", raw_name) or raw_name
     ranks = [TURKISH_RANK.get(ch, len(TURKISH_ALPHABET) + ord(ch)) for ch in cleaned]
     return (ranks, cleaned.casefold(), str(provider.get("id") or "").casefold())
@@ -232,9 +229,16 @@ def normalize_provider_entry(p: dict) -> dict:
 
 
 def main():
-    collected = []
-
+    unique_sources = []
+    seen_urls = set()
     for url in SOURCE_MANIFESTS:
+        cleaned = url.strip()
+        if cleaned and cleaned not in seen_urls:
+            seen_urls.add(cleaned)
+            unique_sources.append(cleaned)
+
+    collected = []
+    for url in unique_sources:
         try:
             data = fetch_json(url)
             items = extract_providers(data)
