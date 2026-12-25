@@ -12,12 +12,11 @@ REPO_OWNER, REPO_NAME = (REPO_SLUG.split("/", 1) + ["MEHMET-ZT-RK-4"])[:2]
 
 SOURCE_MANIFESTS = [
     "https://repo.bigbullapp.com/nuvio/manifest.json",
-    "https://raw.githubusercontent.com/ptmy53/nuvio-plugins/main/manifest.json",
-    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/refs/heads/main/manifest.json",
-    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://raw.githubusercontent.com/falsisdev/anthology/main/manifest.json",
-    "https://izlelan.com/manifest.json",
+    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
 ]
+
+PROTECTED_EXACT_NAMES = {"Ddizi", "tabii"}
 
 ANIME_PATTERNS = [
     r"\banime\b",
@@ -31,6 +30,17 @@ ANIME_PATTERNS = [
     r"\bçizgi\b",
     r"\bcizgi\b",
     r"\banimasyon\b",
+]
+
+NOISE_PATTERNS = [
+    r"\bsub only\b",
+    r"\beng sub\b",
+    r"\benglish\b",
+    r"\bkorean\b",
+    r"\bchinese\b",
+    r"\bjapanese\b",
+    r"\btest\b",
+    r"\bdemo\b",
 ]
 
 TURKISH_ALPHABET = "0123456789aAbBcCçCdDeEfFgGğGhHıIiİjJkKlLmMnNoOöÖpPrRsSşStTuUüÜvVyYzZ"
@@ -55,7 +65,7 @@ def fetch_json(url: str):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; MehmetOzturk4Builder/3.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; MehmetOzturk4Builder/3.2)",
             "Accept": "application/json,text/plain,*/*",
         },
     )
@@ -75,7 +85,22 @@ def extract_providers(manifest_obj) -> list:
     return []
 
 
-def is_anime_provider(provider: dict) -> bool:
+def is_protected(provider: dict) -> bool:
+    name = str(provider.get("name") or "").strip()
+    pid = str(provider.get("id") or "").strip()
+    return name in PROTECTED_EXACT_NAMES or pid.lower() in {"ddizi", "tabii"}
+
+
+def starts_with_asya(provider: dict) -> bool:
+    name = str(provider.get("name") or "").strip().lower()
+    pid = str(provider.get("id") or "").strip().lower()
+    return name.startswith("asya") or pid.startswith("asya")
+
+
+def is_filtered_out(provider: dict) -> bool:
+    if is_protected(provider):
+        return False
+
     pid = str(provider.get("id") or "").strip()
     name = str(provider.get("name") or "").strip()
     desc = str(provider.get("description") or "")
@@ -84,8 +109,15 @@ def is_anime_provider(provider: dict) -> bool:
     if not pid or not name:
         return True
 
+    if starts_with_asya(provider):
+        return True
+
     haystack = f"{pid} {name} {desc} {filename}".lower()
-    return any(re.search(pat, haystack) for pat in ANIME_PATTERNS)
+    if any(re.search(pat, haystack) for pat in ANIME_PATTERNS):
+        return True
+    if any(re.search(pat, haystack) for pat in NOISE_PATTERNS):
+        return True
+    return False
 
 
 def normalize_provider_entry(provider: dict) -> dict:
@@ -121,20 +153,16 @@ def main():
         except Exception as exc:
             print(f"[WARN] Kaynak atlandı ({url}): {exc}")
 
-    # 1) Anime sağlayıcıları çıkar
-    non_anime = [p for p in collected if not is_anime_provider(p)]
+    kept = [p for p in collected if not is_filtered_out(p)]
 
-    # 2) Büyük/küçük harfe duyarlı aynı isimde tekilleştirme (en güncel sürüm)
     dedup_by_exact_name = {}
-    for p in non_anime:
+    for p in kept:
         exact_name = str(p.get("name") or "").strip()
         prev = dedup_by_exact_name.get(exact_name)
         if prev is None or parse_version(p.get("version")) > parse_version(prev.get("version")):
             dedup_by_exact_name[exact_name] = p
 
     cleaned_providers = [normalize_provider_entry(p) for p in dedup_by_exact_name.values()]
-
-    # 3) Alfabetik sıralama
     cleaned_providers.sort(key=tr_sort_key)
 
     manifest = {
@@ -142,7 +170,7 @@ def main():
         "name": OUTPUT_NAME,
         "version": "1.0.0",
         "author": REPO_OWNER,
-        "description": "Anime hariç, büyük/küçük harf duyarlı tekilleştirilmiş (en güncel sürüm) ve alfabetik sıralı sağlayıcı listesi.",
+        "description": "Ddizi korumalı, anime ve 'asya' ile başlayanlar ayıklanmış, büyük/küçük harf duyarlı tekilleştirilmiş ve alfabetik sıralı sağlayıcı listesi.",
         "scrapers": cleaned_providers,
     }
 
