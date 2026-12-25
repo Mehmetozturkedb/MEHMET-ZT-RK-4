@@ -1,0 +1,24 @@
+{
+  "id": "mehmet_ozturk_4",
+  "name": "MEHMET ÖZTÜRK 4",
+  "version": "1.0.0",
+  "description": "Türkçe film, dizi, TRT arşivi, canlı TV ve canlı spor sağlayıcı paketi",
+  "providers": [
+    {
+      "id": "anthology_diziler",
+      "name": "Anthology Diziler",
+      "version": "1.0.0",
+      "description": "Türkçe dizi arşivi (mutlak bölüm ve TMDB offset yamalı)",
+      "filename": "providers/anthology_diziler.js",
+      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_diziler.js"
+    },
+    {
+      "id": "trt_provider",
+      "name": "TRT Arşiv (Yedi Numara)",
+      "version": "1.0.0",
+      "description": "Resmi @YedinumaradizisiTRT YouTube kanal araması ve mutlak bölüm eşleştirme",
+      "filename": "trt_provider.js",
+      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/trt_provider.js"
+    }
+  ]
+}
