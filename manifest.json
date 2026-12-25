@@ -14,7 +14,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/altiyuzaltmisaltifilm.js",
+      "filename": "https://raw.githubusercontent.com/mooncrown04/nuviotr/main/providers/altiyuzaltmisaltifilm.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -23,7 +23,7 @@
       "contentLanguage": [
         "tr"
       ],
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/altiyuzaltmisaltifilm.js"
+      "url": "https://raw.githubusercontent.com/mooncrown04/nuviotr/main/providers/altiyuzaltmisaltifilm.js"
     },
     {
       "id": "anthology_tv",
@@ -42,7 +42,7 @@
         "iptv_",
         "nv_"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_tv.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/anthology_tv.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -77,7 +77,7 @@
         "stream"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_tv.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/anthology_tv.js"
     },
     {
       "author": "falsisdev",
@@ -91,7 +91,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_diziler.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/anthology_diziler.js",
       "formats": [
         "hls",
         "m3u8"
@@ -112,7 +112,7 @@
       "contentLanguage": [
         "tr"
       ],
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_diziler.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/anthology_diziler.js"
     },
     {
       "id": "bicaps",
@@ -185,7 +185,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/ddizi.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/ddizi.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -215,7 +215,7 @@
         "tr"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/ddizi.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/ddizi.js"
     },
     {
       "id": "ddizibox",
@@ -392,7 +392,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/dizifilm.js",
+      "filename": "https://raw.githubusercontent.com/fmustafayaman/turkish-nuvio/main/providers/dizifilm.js",
       "enabled": true,
       "logo": "https://dizifilmizle.to/favicon.ico",
       "contentLanguage": [
@@ -405,7 +405,7 @@
       "disabledPlatforms": [],
       "supportsExternalPlayer": true,
       "hasSettings": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/dizifilm.js"
+      "url": "https://raw.githubusercontent.com/fmustafayaman/turkish-nuvio/main/providers/dizifilm.js"
     },
     {
       "id": "dizifilmizle",
@@ -705,7 +705,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/diziyo.js",
+      "filename": "https://raw.githubusercontent.com/Wekmed/nuvio/main/providers/diziyo.js",
       "enabled": true,
       "contentLanguage": [
         "tr"
@@ -716,7 +716,7 @@
         "m3u8",
         "mp4"
       ],
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/diziyo.js"
+      "url": "https://raw.githubusercontent.com/Wekmed/nuvio/main/providers/diziyo.js"
     },
     {
       "id": "diziyou",
@@ -1135,27 +1135,44 @@
     },
     {
       "id": "fullhdfilm",
-      "name": "FullHDFilmizlesene",
-      "description": "Türkçe dublaj/altyazılı film kaynağı — fullhdfilmizlesene.now",
-      "version": "1.4.1",
-      "author": "turkish-nuvio",
+      "name": "FullHDFilm",
+      "description": "Türkçe dublaj ve altyazılı film arşivi.",
+      "version": "1.0.31",
+      "author": "bigbull",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/fullhdfilm.js",
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fullhdfilm.js",
       "enabled": true,
-      "logo": "https://www.fullhdfilmizlesene.now/favicon.ico",
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
       "contentLanguage": [
         "tr"
       ],
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fullhdfilm.js"
+    },
+    {
+      "id": "fullhdfilmizlesene",
+      "name": "FullHDFilmizlesene",
+      "description": "Türkçe dublaj ve altyazılı film arşivi.",
+      "version": "1.0.44",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fullhdfilmizlesene.js",
+      "enabled": true,
       "formats": [
         "m3u8"
       ],
-      "limited": false,
-      "disabledPlatforms": [],
-      "supportsExternalPlayer": true,
-      "hasSettings": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/fullhdfilm.js"
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ],
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fullhdfilmizlesene.js"
     },
     {
       "id": "fullhdfilmorg",
@@ -1207,7 +1224,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/hdfilmcehennemi.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/hdfilmcehennemi.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -1237,7 +1254,7 @@
         "stream"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/hdfilmcehennemi.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/hdfilmcehennemi.js"
     },
     {
       "id": "hdfilmcehennemi2",
@@ -1270,7 +1287,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/hdfilmdelisi.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/hdfilmdelisi.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -1299,7 +1316,7 @@
         "tr"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/hdfilmdelisi.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/hdfilmdelisi.js"
     },
     {
       "id": "hdfilmdiziizle",
@@ -1543,7 +1560,7 @@
         "tv",
         "series"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/liderfilmizle.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/liderfilmizle.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -1583,7 +1600,7 @@
         "stream"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/liderfilmizle.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/liderfilmizle.js"
     },
     {
       "id": "lovefilm",
@@ -1712,6 +1729,59 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/onlinefilmizle.js"
     },
     {
+      "id": "patron-fullhd-filmizlesene",
+      "name": "patronFullHDFilmizlesene",
+      "description": "FullHDFilmizlesene.now üzerinden Türkçe dublajlı ve altyazılı filmler. @patr0n tarafından geliştirildi.",
+      "version": "1.0.0",
+      "author": "patr0n",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronFullHDFilmizlesene.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=fullhdfilmizlesene.now&sz=64",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4",
+        "mkv",
+        "hls"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true,
+      "url": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronFullHDFilmizlesene.js"
+    },
+    {
+      "id": "patron-jet-filmizle",
+      "name": "patronJetFilmizle",
+      "description": "JetFilmizle.com üzerinden Türkçe dublajlı ve altyazılı filmler. @patr0n tarafından geliştirildi.",
+      "version": "1.0.1",
+      "author": "patr0n",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronJetFilmizle.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=jetfilmizle.com&sz=64",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4",
+        "mkv",
+        "hls"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true,
+      "url": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronJetFilmizle.js"
+    },
+    {
       "id": "p720pizle",
       "name": "P720pizle",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
@@ -1732,6 +1802,31 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/p720pizle.js"
     },
     {
+      "id": "patron-film-makinesi",
+      "name": "PatronFilmMakinesi",
+      "description": "FilmMakinesi.to uzerinden Turkce dublajli ve altyazili filmler. @patr0n tarafindan gelistirildi.",
+      "version": "1.0.4",
+      "author": "patr0n",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronFilmMakinesi.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true,
+      "url": "https://raw.githubusercontent.com/patr0nq/nuvioaddons/refs/heads/main/providers/patronFilmMakinesi.js"
+    },
+    {
       "author": "falsisdev",
       "version": "1.8.45",
       "enabled": true,
@@ -1743,7 +1838,7 @@
         "tv",
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/puhutv.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/puhutv.js",
       "formats": [
         "hls",
         "m3u8"
@@ -1764,7 +1859,7 @@
       "contentLanguage": [
         "tr"
       ],
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/puhutv.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/puhutv.js"
     },
     {
       "id": "roketdizi",
@@ -1998,29 +2093,6 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/sinezy.js"
     },
     {
-      "id": "sinewix",
-      "name": "SineWix",
-      "description": "Türkçe dublaj ve altyazılı film ve diziler. SineWix üzerinden stream sağlar.",
-      "version": "1.0.0",
-      "author": "nuvio: Wekmed",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/sinewix.js",
-      "enabled": true,
-      "contentLanguage": [
-        "tr"
-      ],
-      "limited": false,
-      "disabledPlatforms": [],
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/sinewix.js"
-    },
-    {
       "id": "trdiziizle",
       "name": "TrDiziIzle",
       "description": "Yerli dizi arşivi.",
@@ -2094,7 +2166,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/tvdiziler.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/tvdiziler.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -2124,7 +2196,7 @@
         "stream"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/tvdiziler.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/tvdiziler.js"
     },
     {
       "id": "ultrafilmizle",
@@ -2171,7 +2243,7 @@
       "name": "VidRift",
       "version": "1.0.3",
       "description": "Orion altyapısı; HEVC HLS, çok dilli dublaj seçenekleri",
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/vidrift.js",
+      "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/vidrift.js",
       "supportedTypes": [
         "movie",
         "tv"
@@ -2184,8 +2256,8 @@
       "contentLanguage": [
         "en"
       ],
-      "author": "Mehmetozturkedb",
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/vidrift.js"
+      "author": "",
+      "url": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/vidrift.js"
     },
     {
       "id": "yabancidizi",
@@ -2197,7 +2269,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/yabancidizi.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/yabancidizi.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -2209,7 +2281,7 @@
         "en"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/yabancidizi.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/yabancidizi.js"
     },
     {
       "id": "yenikaynak",
@@ -2264,7 +2336,7 @@
         "tv",
         "series"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/youtube_dizifilm.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/youtube_dizifilm.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -2305,7 +2377,7 @@
         "stream"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/youtube_dizifilm.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/youtube_dizifilm.js"
     },
     {
       "id": "zdizi",
@@ -2400,7 +2472,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/webteizle.js",
+      "filename": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/webteizle.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -2411,7 +2483,33 @@
         "tr"
       ],
       "supportsExternalPlayer": true,
-      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/webteizle.js"
+      "url": "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/webteizle.js"
+    },
+    {
+      "id": "wiosinema-hdfilmdelisi",
+      "name": "WioSinema • HDFilmDelisi",
+      "description": "HDFilmDelisi (hdfilmdelisi1.com) Türkçe dublajlı ve altyazılı akışlar.",
+      "version": "1.0.0",
+      "author": "Wiojelt",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "anime"
+      ],
+      "filename": "https://raw.githubusercontent.com/Wiojelt/Nuvio-Addons/main/providers/wiosinema-hdfilmdelisi.js",
+      "enabled": true,
+      "hasSettings": false,
+      "logo": "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true,
+      "url": "https://raw.githubusercontent.com/Wiojelt/Nuvio-Addons/main/providers/wiosinema-hdfilmdelisi.js"
     }
   ]
 }
