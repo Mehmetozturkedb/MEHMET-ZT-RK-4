@@ -77,10 +77,10 @@ ABS_BLOCK = """
 // --- ABS_BLOCK: Absolute Episode & TMDB Offset Support ---
 const YEDI_NUMARA_TMDB_ID = "42815";
 const YEDI_NUMARA_IMDB_ID = "tt0268868";
-const TMDB_API_KEY = process.env.TMDB_API_KEY || "";
+const TMDB_API_KEY = (typeof process !== "undefined" && process.env) ? (process.env.TMDB_API_KEY || "") : "";
 
 async function fetchTmdbSeasonOffsets(tmdbId) {
-  if (!TMDB_API_KEY || !tmdbId) return {};
+  if (!TMDB_API_KEY || !tmdbId || typeof fetch !== "function") return {};
   try {
     const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}?api_key=${TMDB_API_KEY}&language=tr-TR`);
     if (!res.ok) return {};
@@ -236,27 +236,28 @@ def build_patched_anthology_diziler() -> str:
         source_js = fetch_text(ANTHOLOGY_DIZILER_URL)
     except Exception as exc:
         print(f"[WARN] anthology_diziler.js indirilemedi: {exc}")
-        source_js = (
-            "async function getStreams(params = {}) {\n"
-            "  const resolved = await resolveAbsoluteEpisode(params);\n"
-            "  return [];\n"
-            "}\n"
-        )
+        source_js = ""
 
-    if "ABS_BLOCK" not in source_js:
-        patched = ABS_BLOCK.strip() + "\n\n" + source_js
-        patched = re.sub(
-            r"(async\s+function\s+getStreams\s*\(\s*([^)=,]+)?[^)]*\)\s*\{)",
-            r"\1\n  const _abs = await resolveAbsoluteEpisode(arguments[0] || {});\n",
-            patched,
-            count=1,
-        )
-    else:
-        patched = source_js
+    wrapper = (
+        ABS_BLOCK.strip()
+        + "\n\n"
+        + source_js
+        + "\n\n"
+        + """
+if (typeof getStreams === "function") {
+  const _origGetStreams = getStreams;
+  getStreams = async function (params = {}) {
+    await resolveAbsoluteEpisode(params);
+    return await _origGetStreams(params);
+  };
+}
+""".strip()
+        + "\n"
+    )
 
     out_path = Path("providers/anthology_diziler.js")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(patched, encoding="utf-8")
+    out_path.write_text(wrapper, encoding="utf-8")
     return "providers/anthology_diziler.js"
 
 
