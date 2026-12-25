@@ -2,13 +2,12 @@ import json
 import os
 import re
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
 OUTPUT_NAME = "MEHMET ÖZTÜRK 4"
 OUTPUT_ID = "mehmet_ozturk_4"
-REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "KULLANICI/MEHMET-ZT-RK-4")
+REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "Mehmetozturkedb/MEHMET-ZT-RK-4")
 REPO_OWNER, REPO_NAME = (REPO_SLUG.split("/", 1) + ["MEHMET-ZT-RK-4"])[:2]
 
 SOURCE_MANIFESTS = [
@@ -61,6 +60,12 @@ TURKISH_KEYWORDS = [
     "tv",
     "yedi numara",
     "anthology",
+    "film",
+    "sinema",
+    "hd",
+    "full",
+    "watch",
+    "stream",
 ]
 
 FOREIGN_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
@@ -179,7 +184,7 @@ def has_foreign_prefix(text: str) -> bool:
     return False
 
 
-def is_allowed_provider(provider: dict) -> bool:
+def is_allowed_provider(provider: dict, source_url: str = "") -> bool:
     pid = str(provider.get("id") or "").strip().lower()
     name = str(provider.get("name") or "").strip()
     desc = str(provider.get("description") or "")
@@ -191,7 +196,7 @@ def is_allowed_provider(provider: dict) -> bool:
     if pid in EXCLUDED_IDS:
         return False
 
-    combined_raw = f"{pid} {name} {desc} {filename}".lower()
+    combined_raw = f"{pid} {name} {desc} {filename} {source_url}".lower()
     combined_folded = tr_fold(combined_raw)
 
     if "sinemacx" in combined_folded:
@@ -255,6 +260,18 @@ def build_patched_anthology_diziler() -> str:
     return "providers/anthology_diziler.js"
 
 
+def normalize_provider_entry(p: dict) -> dict:
+    item = dict(p)
+    item.pop("_source_manifest", None)
+    item.setdefault("version", "1.0.0")
+    item.setdefault("description", "Türkçe yayın sağlayıcısı")
+    item.setdefault("enabled", True)
+    if not item.get("url") and item.get("filename"):
+        fn = str(item["filename"]).lstrip("/")
+        item["url"] = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{fn}"
+    return item
+
+
 def main():
     collected = []
 
@@ -270,9 +287,8 @@ def main():
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, Exception) as exc:
             print(f"[WARN] Kaynak atlandı ({url}): {exc}")
 
-    filtered = [p for p in collected if is_allowed_provider(p)]
+    filtered = [p for p in collected if is_allowed_provider(p, p.get("_source_manifest", ""))]
 
-    # Deduplication: aynı id veya normalize isimde en yüksek version tutulur
     dedup_by_id = {}
     for p in filtered:
         pid = str(p.get("id")).strip().lower()
@@ -289,7 +305,6 @@ def main():
 
     providers = list(dedup_by_name.values())
 
-    # Yamalı anthology_diziler sağlayıcısını yerel dosyaya yönlendir
     patched_rel = build_patched_anthology_diziler()
     anthology_entry = None
     remaining = []
@@ -309,10 +324,9 @@ def main():
 
     anthology_entry["filename"] = patched_rel
     anthology_entry["url"] = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{patched_rel}"
-    anthology_entry.pop("_source_manifest", None)
+    anthology_entry["enabled"] = True
     remaining.append(anthology_entry)
 
-    # Özel TRT sağlayıcısı (trt_provider.js)
     trt_entry = {
         "id": "trt_provider",
         "name": "TRT Arşiv (Yedi Numara)",
@@ -320,16 +334,12 @@ def main():
         "description": "Resmi @YedinumaradizisiTRT YouTube kanal araması ve mutlak bölüm eşleştirme",
         "filename": "trt_provider.js",
         "url": f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/trt_provider.js",
+        "enabled": True,
     }
     remaining = [p for p in remaining if str(p.get("id")).strip().lower() != "trt_provider"]
     remaining.append(trt_entry)
 
-    cleaned_providers = []
-    for p in remaining:
-        item = dict(p)
-        item.pop("_source_manifest", None)
-        cleaned_providers.append(item)
-
+    cleaned_providers = [normalize_provider_entry(p) for p in remaining]
     cleaned_providers.sort(key=tr_sort_key)
 
     manifest = {
