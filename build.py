@@ -11,16 +11,16 @@ REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "Mehmetozturkedb/MEHMET-ZT-RK-4"
 REPO_OWNER, REPO_NAME = (REPO_SLUG.split("/", 1) + ["MEHMET-ZT-RK-4"])[:2]
 
 SOURCE_MANIFESTS = [
-    "https://falsisdev.github.io/anthology/manifest.json",
+    "https://raw.githubusercontent.com/falsisdev/anthology/main/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
     "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json",
     "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json",
     "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
     "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
+    "https://raw.githubusercontent.com/fmustafayaman/turkish-nuvio/main/manifest.json",
+    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/refs/heads/main/manifest.json",
 ]
-
-ANTHOLOGY_DIZILER_URL = "https://falsisdev.github.io/anthology/providers/anthology_diziler.js"
 
 EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2", "trt_provider"}
 
@@ -36,35 +36,57 @@ ANIME_KEYWORDS = [
     "cizgimax",
     "cizgifilm",
     "animasyon",
+    "hentai",
 ]
 
-HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
+ASIA_KEYWORDS = [
+    "asya",
+    "asyadizi",
+    "asian",
+    "asia",
+    "kore",
+    "korea",
+    "korean",
+    "kdrama",
+    "k drama",
+    "japon",
+    "japan",
+    "japanese",
+    "jdrama",
+    "cdrama",
+    "c drama",
+    "dorama",
+    "cin dizi",
+    "tayland",
+    "thai",
+    "taiwan",
+    "bollywood",
+    "hindi",
+    "hint",
+]
 
-TURKISH_KEYWORDS = [
-    "türk",
-    "turk",
-    "turkce",
-    "türkçe",
-    "tr dublaj",
-    "tr altyazi",
-    "tr sub",
+DUB_KEYWORDS = [
     "dublaj",
-    "altyazı",
-    "altyazi",
+    "tr dub",
+    "trdub",
+    "turkce dublaj",
     "yerli",
+    "tabii",
     "trt",
-    "canlı",
-    "canli",
-    "spor",
-    "dizi",
-    "tv",
-    "anthology",
-    "film",
-    "sinema",
-    "hd",
-    "full",
-    "watch",
-    "stream",
+    "canli tv",
+    "canli spor",
+    "ulusal ag",
+]
+
+SUB_ONLY_KEYWORDS = [
+    "sadece altyazi",
+    "yalnizca altyazi",
+    "altyazi destekli",
+    "ingilizce film",
+    "ingilizce dizi",
+    "english",
+    "eng sub",
+    "sub only",
 ]
 
 FOREIGN_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
@@ -90,9 +112,19 @@ def tr_fold(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def normalize_provider_key(name: str) -> str:
+    folded = tr_fold(name)
+    folded = re.sub(r"\b(v\d+(\.\d+)*|tr|turkce|hd|tv|film|dizi)\b", " ", folded)
+    folded = re.sub(r"\s+", " ", folded).strip()
+    return folded or tr_fold(name)
+
+
 def tr_sort_key(provider: dict):
-    name = (provider.get("name") or "").strip()
-    return ([TURKISH_RANK.get(ch, len(TURKISH_ALPHABET) + ord(ch)) for ch in name], name.lower())
+    raw_name = str(provider.get("name") or "").strip()
+    # Başındaki sembol/boşlukları temizleyerek alfabetik sırala
+    cleaned = re.sub(r"^[^0-9A-Za-zÇĞİÖŞÜçğıöşü]+", "", raw_name) or raw_name
+    ranks = [TURKISH_RANK.get(ch, len(TURKISH_ALPHABET) + ord(ch)) for ch in cleaned]
+    return (ranks, cleaned.casefold(), str(provider.get("id") or "").casefold())
 
 
 def parse_version(version_val) -> tuple:
@@ -115,15 +147,6 @@ def fetch_json(url: str):
         return json.loads(raw)
 
 
-def fetch_text(url: str) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; MehmetOzturk4Builder/1.0)"},
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return resp.read().decode("utf-8", errors="replace")
-
-
 def has_foreign_prefix(text: str) -> bool:
     cleaned = text.strip().lower()
     for prefix in FOREIGN_PREFIXES:
@@ -144,25 +167,34 @@ def is_allowed_provider(provider: dict, source_url: str = "") -> bool:
     if pid in EXCLUDED_IDS:
         return False
 
-    combined_raw = f"{pid} {name} {desc} {filename} {source_url}".lower()
+    combined_raw = f"{pid} {name} {desc}".lower()
     combined_folded = tr_fold(combined_raw)
+    full_folded = tr_fold(f"{combined_raw} {filename} {source_url}")
 
-    if "sinemacx" in combined_folded:
+    if "tabii" in combined_folded:
+        return True
+
+    if "sinemacx" in full_folded:
         return False
 
     for kw in ANIME_KEYWORDS:
         if re.search(rf"\b{re.escape(tr_fold(kw))}\b", combined_folded) or kw in combined_raw:
             return False
 
-    for kw in HINDI_KEYWORDS:
-        if re.search(rf"\b{re.escape(tr_fold(kw))}\b", combined_folded):
+    for kw in ASIA_KEYWORDS:
+        if re.search(rf"\b{re.escape(tr_fold(kw))}\b", combined_folded) or kw in combined_raw:
             return False
 
     if has_foreign_prefix(pid) or has_foreign_prefix(name):
         return False
 
-    has_turkish_signal = any(kw in combined_raw or tr_fold(kw) in combined_folded for kw in TURKISH_KEYWORDS)
-    if not has_turkish_signal:
+    has_dub_signal = any(tr_fold(kw) in combined_folded for kw in DUB_KEYWORDS)
+    is_sub_only = any(tr_fold(kw) in combined_folded for kw in SUB_ONLY_KEYWORDS)
+
+    if is_sub_only and not has_dub_signal:
+        return False
+
+    if not has_dub_signal:
         return False
 
     return True
@@ -179,25 +211,12 @@ def extract_providers(manifest_obj) -> list:
     return []
 
 
-def sync_anthology_diziler() -> str:
-    try:
-        source_js = fetch_text(ANTHOLOGY_DIZILER_URL)
-    except Exception as exc:
-        print(f"[WARN] anthology_diziler.js indirilemedi: {exc}")
-        source_js = ""
-
-    out_path = Path("providers/anthology_diziler.js")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(source_js, encoding="utf-8")
-    return "providers/anthology_diziler.js"
-
-
 def normalize_provider_entry(p: dict) -> dict:
     item = dict(p)
     item.pop("_source_manifest", None)
     item["version"] = str(item.get("version") or "1.0.0")
     item.setdefault("author", REPO_OWNER)
-    item.setdefault("description", "Türkçe yayın sağlayıcısı")
+    item.setdefault("description", "Türkçe dublaj film/dizi sağlayıcısı")
     item["enabled"] = True
     item.setdefault("supportedTypes", ["movie", "series", "tv"])
     item.setdefault("formats", ["m3u8", "mp4"])
@@ -238,52 +257,27 @@ def main():
 
     dedup_by_name = {}
     for p in dedup_by_id.values():
-        norm_name = tr_fold(p.get("name", ""))
+        norm_name = normalize_provider_key(p.get("name", ""))
         prev = dedup_by_name.get(norm_name)
         if prev is None or parse_version(p.get("version")) > parse_version(prev.get("version")):
             dedup_by_name[norm_name] = p
 
-    providers = [
-        p for p in dedup_by_name.values()
-        if str(p.get("id") or "").strip().lower() != "trt_provider"
-    ]
-
-    synced_rel = sync_anthology_diziler()
-    synced_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{synced_rel}"
-    anthology_entry = None
-    remaining = []
-    for p in providers:
-        if str(p.get("id")).strip().lower() == "anthology_diziler":
-            anthology_entry = dict(p)
-        else:
-            remaining.append(p)
-
-    if anthology_entry is None:
-        anthology_entry = {
-            "id": "anthology_diziler",
-            "name": "Anthology Diziler",
-            "version": "1.0.0",
-            "author": REPO_OWNER,
-            "description": "Türkçe dizi arşivi",
-            "supportedTypes": ["series", "tv"],
-            "formats": ["m3u8", "mp4"],
-            "contentLanguage": ["tr"],
-        }
-
-    anthology_entry["filename"] = synced_url
-    anthology_entry["url"] = synced_url
-    anthology_entry["enabled"] = True
-    remaining.append(anthology_entry)
-
-    cleaned_providers = [normalize_provider_entry(p) for p in remaining]
+    cleaned_providers = [normalize_provider_entry(p) for p in dedup_by_name.values()]
     cleaned_providers.sort(key=tr_sort_key)
+
+    tabii_found = [
+        p["name"]
+        for p in cleaned_providers
+        if "tabii" in tr_fold(f"{p.get('id', '')} {p.get('name', '')} {p.get('description', '')}")
+    ]
+    print(f"[INFO] tabii eşleşen sağlayıcılar: {tabii_found if tabii_found else 'Yok'}")
 
     manifest = {
         "id": OUTPUT_ID,
         "name": OUTPUT_NAME,
         "version": "1.0.0",
         "author": REPO_OWNER,
-        "description": "Türkçe film, dizi, eski dizi arşivleri, canlı TV ve canlı spor kanalları. Anime ve Türkçe olmayan içerikler hariç.",
+        "description": "Türkçe dublaj film, dizi, canlı TV ve spor sağlayıcıları. Anime, Asya ve sadece altyazılı/İngilizce içerikler hariç; alfabetik ve tekilleştirilmiş.",
         "scrapers": cleaned_providers,
     }
 
@@ -291,7 +285,7 @@ def main():
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[DONE] Toplam {len(cleaned_providers)} sağlayıcı yazıldı -> manifest.json")
+    print(f"[DONE] Toplam {len(cleaned_providers)} benzersiz sağlayıcı alfabetik sırayla yazıldı -> manifest.json")
 
 
 if __name__ == "__main__":
