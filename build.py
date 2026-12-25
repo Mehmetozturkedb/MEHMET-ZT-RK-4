@@ -224,7 +224,7 @@ def extract_providers(manifest_obj) -> list:
     if isinstance(manifest_obj, list):
         return [item for item in manifest_obj if isinstance(item, dict)]
     if isinstance(manifest_obj, dict):
-        for key in ("providers", "addons", "plugins", "sources"):
+        for key in ("scrapers", "providers", "addons", "plugins", "sources"):
             val = manifest_obj.get(key)
             if isinstance(val, list):
                 return [item for item in val if isinstance(item, dict)]
@@ -263,12 +263,17 @@ def build_patched_anthology_diziler() -> str:
 def normalize_provider_entry(p: dict) -> dict:
     item = dict(p)
     item.pop("_source_manifest", None)
-    item.setdefault("version", "1.0.0")
+    item["version"] = str(item.get("version") or "1.0.0")
+    item.setdefault("author", REPO_OWNER)
     item.setdefault("description", "Türkçe yayın sağlayıcısı")
-    item.setdefault("enabled", True)
-    if not item.get("url") and item.get("filename"):
-        fn = str(item["filename"]).lstrip("/")
-        item["url"] = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{fn}"
+    item["enabled"] = True
+
+    raw_fn = str(item.get("filename") or item.get("url") or "").strip()
+    if raw_fn and not raw_fn.startswith("http"):
+        raw_fn = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{raw_fn.lstrip('/')}"
+    if raw_fn:
+        item["filename"] = raw_fn
+        item["url"] = raw_fn
     return item
 
 
@@ -306,6 +311,7 @@ def main():
     providers = list(dedup_by_name.values())
 
     patched_rel = build_patched_anthology_diziler()
+    patched_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{patched_rel}"
     anthology_entry = None
     remaining = []
     for p in providers:
@@ -319,21 +325,24 @@ def main():
             "id": "anthology_diziler",
             "name": "Anthology Diziler",
             "version": "1.0.0",
+            "author": REPO_OWNER,
             "description": "Türkçe dizi arşivi (mutlak bölüm ve TMDB offset yamalı)",
         }
 
-    anthology_entry["filename"] = patched_rel
-    anthology_entry["url"] = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{patched_rel}"
+    anthology_entry["filename"] = patched_url
+    anthology_entry["url"] = patched_url
     anthology_entry["enabled"] = True
     remaining.append(anthology_entry)
 
+    trt_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/trt_provider.js"
     trt_entry = {
         "id": "trt_provider",
         "name": "TRT Arşiv (Yedi Numara)",
         "version": "1.0.0",
+        "author": REPO_OWNER,
         "description": "Resmi @YedinumaradizisiTRT YouTube kanal araması ve mutlak bölüm eşleştirme",
-        "filename": "trt_provider.js",
-        "url": f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/trt_provider.js",
+        "filename": trt_url,
+        "url": trt_url,
         "enabled": True,
     }
     remaining = [p for p in remaining if str(p.get("id")).strip().lower() != "trt_provider"]
@@ -346,8 +355,9 @@ def main():
         "id": OUTPUT_ID,
         "name": OUTPUT_NAME,
         "version": "1.0.0",
-        "description": "Türkçe film, dizi, TRT arşivi, canlı TV ve canlı spor sağlayıcı paketi",
-        "providers": cleaned_providers,
+        "author": REPO_OWNER,
+        "description": "Türkçe film, dizi, eski dizi arşivleri, TRT arşivi, canlı TV ve canlı spor kanalları. Anime ve Türkçe olmayan içerikler hariç.",
+        "scrapers": cleaned_providers,
     }
 
     Path("manifest.json").write_text(
