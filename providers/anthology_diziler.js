@@ -1,10 +1,10 @@
 // --- ABS_BLOCK: Absolute Episode & TMDB Offset Support ---
 const YEDI_NUMARA_TMDB_ID = "42815";
 const YEDI_NUMARA_IMDB_ID = "tt0268868";
-const TMDB_API_KEY = process.env.TMDB_API_KEY || "";
+const TMDB_API_KEY = (typeof process !== "undefined" && process.env) ? (process.env.TMDB_API_KEY || "") : "";
 
 async function fetchTmdbSeasonOffsets(tmdbId) {
-  if (!TMDB_API_KEY || !tmdbId) return {};
+  if (!TMDB_API_KEY || !tmdbId || typeof fetch !== "function") return {};
   try {
     const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}?api_key=${TMDB_API_KEY}&language=tr-TR`);
     if (!res.ok) return {};
@@ -1243,3 +1243,12 @@ if (typeof globalThis !== 'undefined' && typeof module !== 'undefined' && module
     if (module.exports.getSubtitles) globalThis.getSubtitles = module.exports.getSubtitles;
 }
 
+
+
+if (typeof getStreams === "function") {
+  const _origGetStreams = getStreams;
+  getStreams = async function (params = {}) {
+    await resolveAbsoluteEpisode(params);
+    return await _origGetStreams(params);
+  };
+}
