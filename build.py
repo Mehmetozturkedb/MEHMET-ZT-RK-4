@@ -267,6 +267,9 @@ def normalize_provider_entry(p: dict) -> dict:
     item.setdefault("author", REPO_OWNER)
     item.setdefault("description", "Türkçe yayın sağlayıcısı")
     item["enabled"] = True
+    item.setdefault("supportedTypes", ["movie", "series", "tv"])
+    item.setdefault("formats", ["m3u8", "mp4"])
+    item.setdefault("contentLanguage", ["tr"])
 
     raw_fn = str(item.get("filename") or item.get("url") or "").strip()
     if raw_fn and not raw_fn.startswith("http"):
@@ -327,6 +330,9 @@ def main():
             "version": "1.0.0",
             "author": REPO_OWNER,
             "description": "Türkçe dizi arşivi (mutlak bölüm ve TMDB offset yamalı)",
+            "supportedTypes": ["series", "tv"],
+            "formats": ["m3u8", "mp4"],
+            "contentLanguage": ["tr"],
         }
 
     anthology_entry["filename"] = patched_url
@@ -341,6 +347,9 @@ def main():
         "version": "1.0.0",
         "author": REPO_OWNER,
         "description": "Resmi @YedinumaradizisiTRT YouTube kanal araması ve mutlak bölüm eşleştirme",
+        "supportedTypes": ["series", "tv"],
+        "formats": ["m3u8", "mp4"],
+        "contentLanguage": ["tr"],
         "filename": trt_url,
         "url": trt_url,
         "enabled": True,
