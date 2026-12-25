@@ -12,15 +12,24 @@ REPO_OWNER, REPO_NAME = (REPO_SLUG.split("/", 1) + ["MEHMET-ZT-RK-4"])[:2]
 
 SOURCE_MANIFESTS = [
     "https://repo.bigbullapp.com/nuvio/manifest.json",
-    "https://raw.githubusercontent.com/ptmy53/nuvio-plugins/main/manifest.json",
-    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/refs/heads/main/manifest.json",
-    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://raw.githubusercontent.com/falsisdev/anthology/main/manifest.json",
+    "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json",
+    "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json",
+    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
+    "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
+    "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
+    "https://raw.githubusercontent.com/fmustafayaman/turkish-nuvio/main/manifest.json",
+    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/refs/heads/main/manifest.json",
+    "https://raw.githubusercontent.com/ptmy53/nuvio-plugins/main/manifest.json",
     "https://izlelan.com/manifest.json",
-    "https://raw.githubusercontent.com/manitux-app/nuvio-plugins/main/manifest.json",
 ]
 
 EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2", "trt_provider"}
+PRIORITY_ALLOW_KEYS = {"tabii", "ddizi"}
+
+EXACT_NAME_OVERRIDES = {
+    "ddizi": "Ddizi",
+}
 
 ANIME_KEYWORDS = [
     "anime",
@@ -71,6 +80,7 @@ DUB_KEYWORDS = [
     "yerli",
     "tabii",
     "trt",
+    "ddizi",
     "canli tv",
     "canli spor",
     "ulusal ag",
@@ -168,7 +178,7 @@ def is_allowed_provider(provider: dict, source_url: str = "") -> bool:
     combined_folded = tr_fold(combined_raw)
     full_folded = tr_fold(f"{combined_raw} {filename} {source_url}")
 
-    if "tabii" in combined_folded:
+    if any(k == pid or re.search(rf"\b{re.escape(k)}\b", combined_folded) for k in PRIORITY_ALLOW_KEYS):
         return True
 
     if "sinemacx" in full_folded:
@@ -211,6 +221,14 @@ def extract_providers(manifest_obj) -> list:
 def normalize_provider_entry(p: dict) -> dict:
     item = dict(p)
     item.pop("_source_manifest", None)
+    pid_lower = str(item.get("id") or "").strip().lower()
+    name_lower = str(item.get("name") or "").strip().lower()
+
+    if pid_lower in EXACT_NAME_OVERRIDES:
+        item["name"] = EXACT_NAME_OVERRIDES[pid_lower]
+    elif name_lower in EXACT_NAME_OVERRIDES:
+        item["name"] = EXACT_NAME_OVERRIDES[name_lower]
+
     item["version"] = str(item.get("version") or "1.0.0")
     item.setdefault("author", REPO_OWNER)
     item.setdefault("description", "Türkçe dublaj film/dizi sağlayıcısı")
@@ -269,19 +287,22 @@ def main():
     cleaned_providers = [normalize_provider_entry(p) for p in dedup_by_name.values()]
     cleaned_providers.sort(key=tr_sort_key)
 
-    tabii_found = [
+    priority_found = [
         p["name"]
         for p in cleaned_providers
-        if "tabii" in tr_fold(f"{p.get('id', '')} {p.get('name', '')} {p.get('description', '')}")
+        if any(
+            k in tr_fold(f"{p.get('id', '')} {p.get('name', '')} {p.get('description', '')}")
+            for k in PRIORITY_ALLOW_KEYS
+        )
     ]
-    print(f"[INFO] tabii eşleşen sağlayıcılar: {tabii_found if tabii_found else 'Yok'}")
+    print(f"[INFO] Öncelikli eşleşen sağlayıcılar: {priority_found if priority_found else 'Yok'}")
 
     manifest = {
         "id": OUTPUT_ID,
         "name": OUTPUT_NAME,
         "version": "1.0.0",
         "author": REPO_OWNER,
-        "description": "Türkçe dublaj film, dizi, canlı TV ve spor sağlayıcıları. Anime, Asya ve sadece altyazılı/İngilizce içerikler hariç; alfabetik ve tekilleştirilmiş.",
+        "description": "Türkçe dublaj film, dizi, canlı TV ve spor sağlayıcıları. Anime, Asya ve sadece altyazılı/İngilizce içerikler hariç; Ddizi dahil, alfabetik ve tekilleştirilmiş.",
         "scrapers": cleaned_providers,
     }
 
