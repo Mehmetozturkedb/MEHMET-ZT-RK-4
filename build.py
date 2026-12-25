@@ -22,7 +22,7 @@ SOURCE_MANIFESTS = [
 
 ANTHOLOGY_DIZILER_URL = "https://falsisdev.github.io/anthology/providers/anthology_diziler.js"
 
-EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2"}
+EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2", "trt_provider"}
 
 ANIME_KEYWORDS = [
     "anime",
@@ -58,7 +58,6 @@ TURKISH_KEYWORDS = [
     "spor",
     "dizi",
     "tv",
-    "yedi numara",
     "anthology",
     "film",
     "sinema",
@@ -72,57 +71,6 @@ FOREIGN_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
 
 TURKISH_ALPHABET = "0123456789aAbBcCçCdDeEfFgGğGhHıIiİjJkKlLmMnNoOöÖpPrRsSşStTuUüÜvVyYzZ"
 TURKISH_RANK = {ch: idx for idx, ch in enumerate(TURKISH_ALPHABET)}
-
-ABS_BLOCK = """
-// --- ABS_BLOCK: Absolute Episode & TMDB Offset Support ---
-const YEDI_NUMARA_TMDB_ID = "42815";
-const YEDI_NUMARA_IMDB_ID = "tt0268868";
-const TMDB_API_KEY = (typeof process !== "undefined" && process.env) ? (process.env.TMDB_API_KEY || "") : "";
-
-async function fetchTmdbSeasonOffsets(tmdbId) {
-  if (!TMDB_API_KEY || !tmdbId || typeof fetch !== "function") return {};
-  try {
-    const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}?api_key=${TMDB_API_KEY}&language=tr-TR`);
-    if (!res.ok) return {};
-    const data = await res.json();
-    const seasons = Array.isArray(data.seasons) ? data.seasons : [];
-    const offsets = {};
-    let running = 0;
-    for (const s of seasons.sort((a, b) => (a.season_number || 0) - (b.season_number || 0))) {
-      const sNum = Number(s.season_number || 0);
-      if (sNum <= 0) continue;
-      offsets[sNum] = running;
-      running += Number(s.episode_count || 0);
-    }
-    return offsets;
-  } catch (_) {
-    return {};
-  }
-}
-
-async function resolveAbsoluteEpisode(params = {}) {
-  const season = Number(params.season || 1);
-  const episode = Number(params.episode || 1);
-  const tmdbId = String(params.tmdbId || params.tmdb_id || "");
-  const imdbId = String(params.imdbId || params.imdb_id || "");
-
-  if (tmdbId === YEDI_NUMARA_TMDB_ID || imdbId === YEDI_NUMARA_IMDB_ID) {
-    if (season === 2) return { season: 1, episode: episode + 39 };
-    if (season === 3) return { season: 1, episode: episode + 70 };
-    return { season: 1, episode };
-  }
-
-  if (season > 1 && tmdbId) {
-    const offsets = await fetchTmdbSeasonOffsets(tmdbId);
-    if (typeof offsets[season] === "number" && offsets[season] > 0) {
-      return { season: 1, episode: episode + offsets[season] };
-    }
-  }
-
-  return { season, episode };
-}
-// --- /ABS_BLOCK ---
-"""
 
 
 def tr_fold(text: str) -> str:
@@ -231,33 +179,16 @@ def extract_providers(manifest_obj) -> list:
     return []
 
 
-def build_patched_anthology_diziler() -> str:
+def sync_anthology_diziler() -> str:
     try:
         source_js = fetch_text(ANTHOLOGY_DIZILER_URL)
     except Exception as exc:
         print(f"[WARN] anthology_diziler.js indirilemedi: {exc}")
         source_js = ""
 
-    wrapper = (
-        ABS_BLOCK.strip()
-        + "\n\n"
-        + source_js
-        + "\n\n"
-        + """
-if (typeof getStreams === "function") {
-  const _origGetStreams = getStreams;
-  getStreams = async function (params = {}) {
-    await resolveAbsoluteEpisode(params);
-    return await _origGetStreams(params);
-  };
-}
-""".strip()
-        + "\n"
-    )
-
     out_path = Path("providers/anthology_diziler.js")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(wrapper, encoding="utf-8")
+    out_path.write_text(source_js, encoding="utf-8")
     return "providers/anthology_diziler.js"
 
 
@@ -312,10 +243,13 @@ def main():
         if prev is None or parse_version(p.get("version")) > parse_version(prev.get("version")):
             dedup_by_name[norm_name] = p
 
-    providers = list(dedup_by_name.values())
+    providers = [
+        p for p in dedup_by_name.values()
+        if str(p.get("id") or "").strip().lower() != "trt_provider"
+    ]
 
-    patched_rel = build_patched_anthology_diziler()
-    patched_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{patched_rel}"
+    synced_rel = sync_anthology_diziler()
+    synced_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/{synced_rel}"
     anthology_entry = None
     remaining = []
     for p in providers:
@@ -330,33 +264,16 @@ def main():
             "name": "Anthology Diziler",
             "version": "1.0.0",
             "author": REPO_OWNER,
-            "description": "Türkçe dizi arşivi (mutlak bölüm ve TMDB offset yamalı)",
+            "description": "Türkçe dizi arşivi",
             "supportedTypes": ["series", "tv"],
             "formats": ["m3u8", "mp4"],
             "contentLanguage": ["tr"],
         }
 
-    anthology_entry["filename"] = patched_url
-    anthology_entry["url"] = patched_url
+    anthology_entry["filename"] = synced_url
+    anthology_entry["url"] = synced_url
     anthology_entry["enabled"] = True
     remaining.append(anthology_entry)
-
-    trt_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/trt_provider.js"
-    trt_entry = {
-        "id": "trt_provider",
-        "name": "TRT Arşiv (Yedi Numara)",
-        "version": "1.0.0",
-        "author": REPO_OWNER,
-        "description": "Resmi @YedinumaradizisiTRT YouTube kanal araması ve mutlak bölüm eşleştirme",
-        "supportedTypes": ["series", "tv"],
-        "formats": ["m3u8", "mp4"],
-        "contentLanguage": ["tr"],
-        "filename": trt_url,
-        "url": trt_url,
-        "enabled": True,
-    }
-    remaining = [p for p in remaining if str(p.get("id")).strip().lower() != "trt_provider"]
-    remaining.append(trt_entry)
 
     cleaned_providers = [normalize_provider_entry(p) for p in remaining]
     cleaned_providers.sort(key=tr_sort_key)
@@ -366,7 +283,7 @@ def main():
         "name": OUTPUT_NAME,
         "version": "1.0.0",
         "author": REPO_OWNER,
-        "description": "Türkçe film, dizi, eski dizi arşivleri, TRT arşivi, canlı TV ve canlı spor kanalları. Anime ve Türkçe olmayan içerikler hariç.",
+        "description": "Türkçe film, dizi, eski dizi arşivleri, canlı TV ve canlı spor kanalları. Anime ve Türkçe olmayan içerikler hariç.",
         "scrapers": cleaned_providers,
     }
 
