@@ -1,52 +1,3 @@
-// --- ABS_BLOCK: Absolute Episode & TMDB Offset Support ---
-const YEDI_NUMARA_TMDB_ID = "42815";
-const YEDI_NUMARA_IMDB_ID = "tt0268868";
-const TMDB_API_KEY = (typeof process !== "undefined" && process.env) ? (process.env.TMDB_API_KEY || "") : "";
-
-async function fetchTmdbSeasonOffsets(tmdbId) {
-  if (!TMDB_API_KEY || !tmdbId || typeof fetch !== "function") return {};
-  try {
-    const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}?api_key=${TMDB_API_KEY}&language=tr-TR`);
-    if (!res.ok) return {};
-    const data = await res.json();
-    const seasons = Array.isArray(data.seasons) ? data.seasons : [];
-    const offsets = {};
-    let running = 0;
-    for (const s of seasons.sort((a, b) => (a.season_number || 0) - (b.season_number || 0))) {
-      const sNum = Number(s.season_number || 0);
-      if (sNum <= 0) continue;
-      offsets[sNum] = running;
-      running += Number(s.episode_count || 0);
-    }
-    return offsets;
-  } catch (_) {
-    return {};
-  }
-}
-
-async function resolveAbsoluteEpisode(params = {}) {
-  const season = Number(params.season || 1);
-  const episode = Number(params.episode || 1);
-  const tmdbId = String(params.tmdbId || params.tmdb_id || "");
-  const imdbId = String(params.imdbId || params.imdb_id || "");
-
-  if (tmdbId === YEDI_NUMARA_TMDB_ID || imdbId === YEDI_NUMARA_IMDB_ID) {
-    if (season === 2) return { season: 1, episode: episode + 39 };
-    if (season === 3) return { season: 1, episode: episode + 70 };
-    return { season: 1, episode };
-  }
-
-  if (season > 1 && tmdbId) {
-    const offsets = await fetchTmdbSeasonOffsets(tmdbId);
-    if (typeof offsets[season] === "number" && offsets[season] > 0) {
-      return { season: 1, episode: episode + offsets[season] };
-    }
-  }
-
-  return { season, episode };
-}
-// --- /ABS_BLOCK ---
-
 /**
  * Anthology Provider: anthology_diziler
  * Built from src/anthology_diziler/index.js
@@ -1243,12 +1194,3 @@ if (typeof globalThis !== 'undefined' && typeof module !== 'undefined' && module
     if (module.exports.getSubtitles) globalThis.getSubtitles = module.exports.getSubtitles;
 }
 
-
-
-if (typeof getStreams === "function") {
-  const _origGetStreams = getStreams;
-  getStreams = async function (params = {}) {
-    await resolveAbsoluteEpisode(params);
-    return await _origGetStreams(params);
-  };
-}
