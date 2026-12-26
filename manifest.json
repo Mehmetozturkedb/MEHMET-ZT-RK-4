@@ -1389,7 +1389,7 @@
       "id": "filmcibaba",
       "name": "FilmciBaba",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
-      "version": "1.0.32",
+      "version": "1.0.33",
       "author": "bigbull",
       "supportedTypes": [
         "movie"
@@ -2780,7 +2780,7 @@
       "id": "movi47",
       "name": "Movi47",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
