@@ -702,7 +702,7 @@
       "id": "cizgimax",
       "name": "Cizgimax",
       "description": "Türkçe çizgi film, anime ve dizi arşivi.",
-      "version": "1.0.36",
+      "version": "1.0.37",
       "author": "bigbull",
       "supportedTypes": [
         "tv"
@@ -4023,7 +4023,7 @@
     {
       "id": "justbox",
       "name": "JustBox",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "author": "Eclipsia",
       "description": "MovieBox altyapısı; film ve dizi, 2160p'ye kadar, çoklu ses ve altyazı",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/justbox.js",
@@ -4048,7 +4048,7 @@
     {
       "id": "justnet",
       "name": "JustNet",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "NetMirror  TMDB ID ile film ve dizi akışları (720p+), çoklu dilde ses varyantları ve kaynakta varsa altyazılar",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/justnet.js",
       "supportedTypes": [
@@ -5047,7 +5047,7 @@
     {
       "id": "popwatch",
       "name": "PopWatch",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Kendi scraper ağı (7 kaynak); film + dizi, SRT altyazı",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/popwatch.js",
       "supportedTypes": [
@@ -6285,6 +6285,29 @@
       ],
       "author": "Mehmetozturkedb",
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/vidlove.js"
+    },
+    {
+      "id": "vidly",
+      "name": "Vidly",
+      "version": "1.0.0",
+      "description": "Vidly.pro Edge (TR dublaj tespiti) ve Zephyr (4K varyant) sunuculari; senkron TR altyazi",
+      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/vidly.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "tr",
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vidly.pro&sz=128",
+      "author": "Mehmetozturkedb",
+      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/vidly.js"
     },
     {
       "id": "vidrift",
