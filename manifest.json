@@ -6,27 +6,6 @@
   "description": "Büyük/küçük harf duyarlı tekilleştirilmiş (en güncel sürüm), isminde anime/asya geçenler elenmiş ve alfabetik sıralı sağlayıcı listesi.",
   "scrapers": [
     {
-      "id": "movie089",
-      "name": "089Movie",
-      "description": "Tayca film ve dizi arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movie089.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movie089.js"
-    },
-    {
       "id": "aoneroom",
       "name": "123Movies",
       "version": "1.3.0",
@@ -96,47 +75,24 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/4khdclub.js"
     },
     {
-      "id": "movie4",
-      "name": "4Movie",
-      "description": "4Movie İngilizce film ve dizi arşivi; Türkçe altyazı destekli.",
-      "version": "1.0.6",
+      "id": "filmizlesene4k",
+      "name": "4K Film İzlesene",
+      "description": "Türkçe dublaj ve altyazılı film arşivi.",
+      "version": "1.0.0",
       "author": "bigbull",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movie4.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movie4.js"
-    },
-    {
-      "id": "arc018",
-      "name": "arc018",
-      "description": "İngilizce film ve dizi arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/arc018.js",
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmizlesene4k.js",
       "enabled": true,
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmizlesene4k.webp",
       "contentLanguage": [
         "tr"
       ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/arc018.js"
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmizlesene4k.js"
     },
     {
       "id": "altiyuzaltmisaltifilm",
@@ -173,52 +129,11 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/aniarsiv.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/aniarsiv.js"
-    },
-    {
-      "id": "anihq",
-      "name": "AniHQ",
-      "description": "İngilizce altyazılı ve dublajlı anime dizileri arşivi.",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/anihq.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/anihq.js"
-    },
-    {
-      "id": "anikage",
-      "name": "AniKage",
-      "description": "İngilizce altyazılı ve dublajlı anime arşivi (HLS).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/anikage.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/anikage.js"
     },
     {
       "id": "anikare",
@@ -508,27 +423,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/anthology_plus.js"
     },
     {
-      "id": "atlantic",
-      "name": "Atlantic",
-      "description": "Atlantic — TMDB kataloğu ve vixsrc oynatıcısıyla İngilizce film ve diziler.",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/atlantic.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/atlantic.js"
-    },
-    {
       "id": "atv",
       "name": "ATV",
       "description": "Güncel ve klasik ATV dizileri.",
@@ -543,7 +437,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/atv.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -563,7 +457,7 @@
       "formats": [
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/belgeselx.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -583,7 +477,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/bicaps.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -593,7 +487,7 @@
       "id": "bigbullpremium",
       "name": "BigBullApp Premium",
       "description": "4K, 1080p ve 720p orijinal dil ve Türkçe altyazılı film ve dizi arşivi.",
-      "version": "1.0.15",
+      "version": "1.0.17",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
@@ -626,7 +520,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/buzfilmizle3.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -646,7 +540,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/canlidizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -713,7 +607,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/cizgimax.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -753,17 +647,38 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/cizgisite.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/cizgisite.js"
     },
     {
+      "id": "daoban",
+      "name": "Daoban",
+      "description": "Türkçe yapım film ve diziler (Türkçe ses, Türkçe altyazı desteği).",
+      "version": "1.0.1",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/daoban.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/daoban.webp",
+      "contentLanguage": [
+        "tr"
+      ],
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/daoban.js"
+    },
+    {
       "id": "ddizi",
       "name": "Ddizi",
       "description": "Yerli dizi arşivi.",
-      "version": "1.0.45",
+      "version": "1.0.46",
       "author": "bigbull",
       "supportedTypes": [
         "tv"
@@ -774,7 +689,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/ddizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -891,7 +806,7 @@
       "id": "ddizimag",
       "name": "DDizimag",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.38",
+      "version": "1.0.39",
       "author": "bigbull",
       "supportedTypes": [
         "tv",
@@ -902,7 +817,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/ddizimag.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1127,7 +1042,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/diziasia.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1147,7 +1062,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/diziabi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1181,7 +1096,7 @@
       "id": "dizibaba",
       "name": "Dizibaba",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
-      "version": "1.0.33",
+      "version": "1.0.34",
       "author": "bigbull",
       "supportedTypes": [
         "movie"
@@ -1191,7 +1106,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibaba.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1237,7 +1152,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibox.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1258,7 +1173,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/diziboxizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1366,7 +1281,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibal.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1387,7 +1302,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibol.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1603,7 +1518,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizican.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1613,7 +1528,7 @@
       "id": "dizicehennemi",
       "name": "DiziCehennemi",
       "description": "Türkçe film, dizi ve anime arşivi.",
-      "version": "1.0.36",
+      "version": "1.0.37",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
@@ -1624,7 +1539,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizicehennemi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1644,7 +1559,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizidad.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1690,7 +1605,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizifon.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1712,7 +1627,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizifilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1733,7 +1648,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/icons/dizifilmnow.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizifilmnow.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1753,7 +1668,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizigecesi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1774,7 +1689,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizigom.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1794,7 +1709,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/diziizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1815,7 +1730,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizikorea3.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1861,7 +1776,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizikutusu.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1881,7 +1796,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizilab.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1901,7 +1816,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizilla.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1922,7 +1837,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizilife.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -1943,7 +1858,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizimanya.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2070,7 +1985,7 @@
       "id": "dizipal",
       "name": "DiziPal",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.64",
+      "version": "1.0.66",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
@@ -2081,7 +1996,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizipal.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2115,7 +2030,7 @@
       "id": "dizipalorijinal",
       "name": "DiziPal Orijinal",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": "bigbull",
       "supportedTypes": [
         "tv",
@@ -2182,7 +2097,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizirella.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2202,7 +2117,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/diziroll.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2247,7 +2162,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizist.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2268,7 +2183,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dizisol.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2476,7 +2391,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dmax.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2524,7 +2439,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dramadizilerim.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2545,7 +2460,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dramadunyam.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2574,27 +2489,6 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dramahq.js"
     },
     {
-      "id": "dramanice",
-      "name": "DramaNice",
-      "description": "Asya dizileri arşivi (Blogger MP4 akışları, Türkçe ve İngilizce altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dramanice.js",
-      "enabled": true,
-      "formats": [
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dramanice.js"
-    },
-    {
       "id": "dramavakti",
       "name": "DramaVakti",
       "description": "Türkçe dublaj ve altyazılı kısa dizi arşivi.",
@@ -2609,7 +2503,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/dramavakti.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2637,6 +2531,27 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/easterneuropeanmovies.js"
     },
     {
+      "id": "filmania",
+      "name": "Filmania",
+      "description": "Türkçe dublaj ve altyazılı full HD film ve dizi arşivi.",
+      "version": "1.0.0",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmania.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/filmania.webp",
+      "contentLanguage": [
+        "tr"
+      ],
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmania.js"
+    },
+    {
       "id": "filmburada",
       "name": "FilmBurada",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
@@ -2651,7 +2566,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmburada.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2671,7 +2586,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmcibaba.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2692,33 +2607,11 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmdozu.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmdozu.js"
-    },
-    {
-      "id": "filmeserialeonline",
-      "name": "FilmeSerialeOnline",
-      "description": "Romence altyazılı film ve dizi portalı (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmeserialeonline.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmeserialeonline.js"
     },
     {
       "id": "filmekseni",
@@ -2816,7 +2709,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmekseni.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2838,7 +2731,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmgecesi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2858,7 +2751,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmifullizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2919,7 +2812,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmizlehell.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -2983,7 +2876,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmizyon.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3024,7 +2917,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmkovasi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3044,7 +2937,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmmirasim.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3170,7 +3063,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/filmmakinesi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3298,7 +3191,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/fullhdfilm.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3342,75 +3235,11 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/icons/fullhdfilmorg.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/fullhdfilmorg.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fullhdfilmorg.js"
-    },
-    {
-      "id": "fusionmovies",
-      "name": "Fusion Movies",
-      "description": "İngilizce film ve dizi arşivi (HD MP4/HLS, Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fusionmovies.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/fusionmovies.js"
-    },
-    {
-      "id": "gamatotv",
-      "name": "Gamato",
-      "description": "Yunanca altyazılı film ve dizi arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/gamatotv.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/gamatotv.js"
-    },
-    {
-      "id": "goodmovie2",
-      "name": "GoodMovie2",
-      "description": "Tayland ve dünya sineması film arşivi (doğrudan MP4, Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/goodmovie2.js",
-      "enabled": true,
-      "formats": [
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/goodmovie2.js"
     },
     {
       "id": "hdkore",
@@ -3427,7 +3256,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/hdkore.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3654,7 +3483,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmcehennemi2.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3740,7 +3569,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmdiziizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3782,7 +3611,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3804,7 +3633,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmizlebest.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3874,28 +3703,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/hdfilmizle.js"
     },
     {
-      "id": "hdrezka",
-      "name": "HDrezka",
-      "description": "Rusça seslendirmeli film ve dizi arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.6",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdrezka.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdrezka.js"
-    },
-    {
       "id": "inattvdizi",
       "name": "InatTV Dizi",
       "description": "Yerli ve yabancı dizi arşivi.",
@@ -3937,28 +3744,6 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/inattvfilmler.js"
     },
     {
-      "id": "itasha",
-      "name": "Itasha",
-      "description": "İngilizce altyazılı ve dublajlı anime arşivi.",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv",
-        "movie"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/itasha.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/itasha.js"
-    },
-    {
       "id": "izle7",
       "name": "Izle7",
       "description": "Kanal 7 dizi ve TV filmi arşivi.",
@@ -3973,7 +3758,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/izle7.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -3994,7 +3779,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/izlefilm.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4015,7 +3800,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/jetfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4070,28 +3855,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/justnet.js"
     },
     {
-      "id": "kaizoku",
-      "name": "Kaizoku",
-      "description": "Anime, film ve TV dizileri; HLS akış arşivi.",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kaizoku.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kaizoku.js"
-    },
-    {
       "id": "kanald",
       "name": "KanalD",
       "description": "Kanal D dizi ve program arşivi.",
@@ -4105,7 +3868,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/kanald.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4132,28 +3895,6 @@
       ],
       "author": "Mehmetozturkedb",
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/kmmovies.js"
-    },
-    {
-      "id": "kodasusaka",
-      "name": "Kodasusaka",
-      "description": "Japon klasik filmleri ve dizileri arşivi (HLS/MP4, Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kodasusaka.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kodasusaka.js"
     },
     {
       "id": "koddo",
@@ -4194,7 +3935,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/koreanturk.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4222,26 +3963,6 @@
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/koredizi.js"
     },
     {
-      "id": "kototv",
-      "name": "KotoTV",
-      "description": "İngilizce altyazılı ve dublajlı anime dizileri arşivi.",
-      "version": "1.0.6",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kototv.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kototv.js"
-    },
-    {
       "id": "kralfilmizle",
       "name": "KralFilmizle",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
@@ -4256,7 +3977,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/kralfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4277,7 +3998,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/kultfilmler.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4378,28 +4099,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/liderfilmizle.js"
     },
     {
-      "id": "lookmovie",
-      "name": "LookMovie",
-      "description": "İngilizce film ve dizi arşivi; Türkçe altyazı destekli.",
-      "version": "1.0.6",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/lookmovie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/lookmovie.js"
-    },
-    {
       "id": "lovefilm",
       "name": "LoveFilm",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
@@ -4414,7 +4113,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/lovefilm.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4463,28 +4162,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/m3u_provider.js"
     },
     {
-      "id": "meoo",
-      "name": "Meoo",
-      "description": "Romence altyazılı film ve dizi arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/meoo.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/meoo.js"
-    },
-    {
       "id": "minidiziizle",
       "name": "MiniDiziIzle",
       "description": "Türkçe dublaj ve altyazılı kısa dizi arşivi.",
@@ -4498,7 +4175,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/minidiziizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4520,7 +4197,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/minikacocuk.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4541,7 +4218,7 @@
       "formats": [
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/minikago.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4671,28 +4348,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/eklentiler/M3U/ListM3u.js"
     },
     {
-      "id": "movi47",
-      "name": "Movi47",
-      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.6",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movi47.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/movi47.js"
-    },
-    {
       "id": "moviesdrive",
       "name": "MoviesDrive",
       "version": "1.0.9",
@@ -4716,28 +4371,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/moviesdrive.js"
     },
     {
-      "id": "moviesjoy",
-      "name": "MoviesJoy",
-      "description": "MoviesJoy: İngilizce film ve dizi arşivi (VixSrc HLS oynatma, Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/moviesjoy.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/moviesjoy.js"
-    },
-    {
       "id": "netfilmizle",
       "name": "NetFilmizle",
       "description": "Türkçe dublaj ve altyazılı film arşivi.",
@@ -4753,7 +4386,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/netfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4762,7 +4395,7 @@
     {
       "id": "soryn",
       "name": "NetMirror",
-      "version": "3.4.1",
+      "version": "3.4.3",
       "description": "NetMirror otp.php usertoken ile imzalı HLS master, film ve dizi. İmzasız isteklerde sunucunun döndürdüğü abuse videosu in=unknown kontrolüyle elenir.",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/soryn.js",
       "supportedTypes": [
@@ -4797,7 +4430,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/nowtv.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4954,7 +4587,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/onepacetr.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4975,7 +4608,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/onlinedizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -4996,7 +4629,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/onlinefilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5042,7 +4675,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/p720pizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5262,32 +4895,11 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/rectv.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/rectv.js"
-    },
-    {
-      "id": "retroflix",
-      "name": "Retroflix",
-      "description": "Kamu malı eski filmler, çizgi filmler ve belgeseller arşivi (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/retroflix.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/retroflix.js"
     },
     {
       "id": "roketdizi",
@@ -5304,7 +4916,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/roketdizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5390,7 +5002,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/selcukflix.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5411,7 +5023,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/setfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5483,7 +5095,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sezonlukdizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5510,27 +5122,6 @@
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/sezonlukdizi.js"
     },
     {
-      "id": "shonen",
-      "name": "Shonen",
-      "description": "Japonca anime arşivi (altyazılı ve orijinal ses).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv",
-        "movie"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/shonen.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/shonen.js"
-    },
-    {
       "id": "shortizle",
       "name": "Shortizle",
       "description": "Türkçe dublaj ve altyazılı kısa dizi arşivi.",
@@ -5545,7 +5136,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/shortizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5566,7 +5157,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/showtv.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5588,7 +5179,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/icons/sinecini.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sinecini.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5656,7 +5247,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sinemaizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5676,7 +5267,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sinemakolik.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5698,7 +5289,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sinemetrik.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5718,7 +5309,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/sinezy.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5785,38 +5376,17 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/startv.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/startv.js"
     },
     {
-      "id": "streamingunity",
-      "name": "StreamingUnity",
-      "description": "Film ve dizi arşivi (İngilizce arayüz, Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/streamingunity.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/streamingunity.js"
-    },
-    {
       "id": "superfilmizle",
       "name": "Superfilmizle",
       "description": "Türkçe dublaj ve altyazılı film, dizi ve anime arşivi.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
@@ -5869,7 +5439,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/tlctr.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5890,7 +5460,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/toruko.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5911,7 +5481,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/trdiziizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -5956,7 +5526,7 @@
       "id": "trt1",
       "name": "TRT1",
       "description": "TRT 1 dizi arşivi.",
-      "version": "1.0.31",
+      "version": "1.0.32",
       "author": "bigbull",
       "supportedTypes": [
         "tv"
@@ -5966,7 +5536,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/trt1.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6033,7 +5603,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/turkcedizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6117,7 +5687,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/tv2.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6137,7 +5707,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/tv8.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6180,7 +5750,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/ultrafilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6416,7 +5986,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/yabancidizi.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6438,7 +6008,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/icons/yenikaynak.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/yenikaynak.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6458,7 +6028,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/yerlidiziler.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6479,7 +6049,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/yesilcamtv.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6574,33 +6144,11 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/zdizi.webp",
       "contentLanguage": [
         "tr"
       ],
       "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/zdizi.js"
-    },
-    {
-      "id": "zetflix",
-      "name": "Zetflix",
-      "description": "Rusça film ve dizi arşivi; çoklu kalite HLS kaynakları (Türkçe altyazı destekli).",
-      "version": "1.0.5",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/zetflix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/zetflix.js"
     },
     {
       "id": "zipfilmizle",
@@ -6616,7 +6164,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/zipfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6638,7 +6186,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/webdramaturkey2.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6683,7 +6231,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/webfilmizle.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6705,7 +6253,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/weboo.webp",
       "contentLanguage": [
         "tr"
       ],
@@ -6726,7 +6274,7 @@
       "formats": [
         "m3u8"
       ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "logo": "https://bigbullapp.github.io/assets/icons/webteizle.webp",
       "contentLanguage": [
         "tr"
       ],
