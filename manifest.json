@@ -8,7 +8,7 @@
     {
       "id": "aoneroom",
       "name": "123Movies",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "aoneroom altyapısı; 1080p'ye kadar MP4, SRT altyazı",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/aoneroom.js",
       "supportedTypes": [
@@ -73,6 +73,30 @@
       ],
       "author": "Mehmetozturkedb",
       "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/4khdclub.js"
+    },
+    {
+      "id": "4karchive",
+      "name": "4K Archive",
+      "version": "1.0.0",
+      "description": "111477 Archive dogrudan dosya arsivi; kullanici config'i (quality=4k) ile 2160p MKV akislar, workers.dev uzerinden direkt linkler.",
+      "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/4karchive.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "mkv",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "tr",
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=st.111477.xyz&sz=128",
+      "author": "Mehmetozturkedb",
+      "url": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/4karchive.js"
     },
     {
       "id": "filmizlesene4k",
@@ -570,7 +594,7 @@
     {
       "id": "cinejoy",
       "name": "Cinejoy",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Cinejoy (cinejoy.pk / Wing) arsivi; 1080p/2160p HLS varyantlari (gercek cozunurluk dogrulamali), senkron TR altyazi (yalniz Turkce).",
       "filename": "https://raw.githubusercontent.com/Mehmetozturkedb/MEHMET-ZT-RK-4/main/providers/cinejoy.js",
       "supportedTypes": [
